@@ -1,0 +1,21 @@
+# .NET build and test output
+**/bin/
+**/obj/
+**/TestResults/
+**/artifacts/
+**/coverage/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.sln.docstates
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local secrets and development settings
+**/secrets.json
+**/appsettings.Development.json

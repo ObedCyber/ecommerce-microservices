@@ -1,0 +1,32 @@
+@page "/account/login"
+@model Identity.Api.Pages.Account.LoginModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Ecommerce</title>
+</head>
+<body>
+    <h2>Sign in to Ecommerce</h2>
+
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div>
+            <label asp-for="Email">Email</label>
+            <input asp-for="Email" type="email" required />
+        </div>
+
+        <div>
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" type="password" required />
+        </div>
+
+        <div asp-validation-summary="All"></div>
+
+        <button type="submit">Sign In</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,10 @@
+@Identity_Api_HostAddress = https://localhost:7296
+
+### Login
+POST {{Identity_Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "jude@example.com",
+  "password": "Customer@123"
+}
