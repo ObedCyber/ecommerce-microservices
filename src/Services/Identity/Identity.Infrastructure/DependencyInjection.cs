@@ -68,6 +68,8 @@ public static class DependencyInjection
             options.AddDevelopmentSigningCertificate();
             // ASP.NET Core integration
             options.UseAspNetCore().EnableAuthorizationEndpointPassthrough().EnableTokenEndpointPassthrough();
+
+            options.DisableAccessTokenEncryption();
         });
 
         services.AddAuthentication(options =>
@@ -86,6 +88,8 @@ public static class DependencyInjection
             options.ExpireTimeSpan = TimeSpan.FromMinutes(60);
             options.SlidingExpiration = true;
         });
+
+        services.AddScoped<IOidcAuthorizationService, OidcAuthorizationService>();
         return services;
     }
 }
