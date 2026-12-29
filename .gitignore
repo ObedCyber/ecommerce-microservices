@@ -4,6 +4,9 @@
 **/TestResults/
 **/artifacts/
 **/coverage/
+**/Release/
+artifacts/
+publish/
 
 # Visual Studio
 .vs/

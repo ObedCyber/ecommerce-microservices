@@ -1,0 +1,144 @@
+@Catalog_Api_HostAddress = http://localhost:5200
+@AccessToken = eyJhbGciOiJSUzI1NiIsImtpZCI6IjJENDBEQUMwOEJFRjYxNTQyNkZGOTc2MzNCN0I3RDVDQ0JDRDkxNkEiLCJ4NXQiOiJMVURhd0l2dllWUW1fNWRqTzN0OVhNdk5rV28iLCJ0eXAiOiJhdCtqd3QifQ.eyJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3Mjk2LyIsImV4cCI6MTc5ODUwNDY5NCwiaWF0IjoxNzk4NTAxMDk0LCJhdWQiOiJlY29tbWVyY2UtY2F0YWxvZy1hcGkiLCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIHJvbGVzIiwianRpIjoiNmNiODkyMDQtOTk0MS00NjM2LWI2MjItZDk5ODUyZjA2M2I4Iiwic3ViIjoiMDFhMjgzNDAtZWU1Yi03NmRmLWFkN2UtMWJlMzllYTM2MWM0Iiwicm9sZSI6IkFkbWluIiwib2lfcHJzdCI6ImVjb21tZXJjZS13ZWIiLCJvaV9hdV9pZCI6ImI1ZTEwNDBkLTMxMDYtNDQyNy05NzZjLWE0YzZjYWZjMDc3ZCIsImNsaWVudF9pZCI6ImVjb21tZXJjZS13ZWIiLCJvaV90a25faWQiOiIxNmE4NzU0Ny0xYjhjLTQ5NDgtODIwOS1mNmYzYmI5NmU0NzIifQ.jmbI33w6YY4v6RGi0PLK8u3GI5ScMx2W8X82kqYoYlkhx9ooucc1gc_AVRsLq6OQY-b0kCcVgMQfwria8C2AONXWIgWFFn3u-KAnSPf7CueTZo1rGkE3DWT8ZRjUiVs83GBOYyNfrKTo64FlVbzlLoVTFRBRhfvtq4RPRCaQzJDhP3Wh_3aCuWgDHymujG5c4rBTbAnnpUI10aljC52rn7EQ5pOPj4hKKbZX-1-Z4aH3K0ObCV-V4kgxRyZimS3Oa-GY3wb9Ld0JoR1GyjpJazyxL5uowbVOufd8nb9eTx5LNXM-aEXHqXaIxofcOS7fjbhHHErtLyjEFRBpQgx0-jS24RLtIu4_8to9mRJf2o420aT6bTDI43HVLqfUCZjdlZwPOElIxHDuPFVMEp2VqNqcb9i4Pl_eHcDloC6tbtSoODsHHs3XMspeBf_TGviDaiPKimV9tkCQ9YPwRhMVc2r4Ncv9SFcoDa3crEAOItwnMvOpJt57JaDuo35PaHCdSNeovM-rWLumyuEb0O0eZ12SCG_qWiXA4i4z-FDBdmO54rHvkiMYnu7FjNccAGbGyUvaVZyV-9VXcfdzkNszSuEGK5QPpyjK6md-MXoQr5Ga_NROkVyKB6DgLegZ5vpid1qqW4r0JUYwS6AqCnEDH4MUt19nCG33OFvmlRkJ3q8
+//@AccessToken = eyJhbGciOiJSUzI1NiIsImtpZCI6IjJENDBEQUMwOEJFRjYxNTQyNkZGOTc2MzNCN0I3RDVDQ0JDRDkxNkEiLCJ4NXQiOiJMVURhd0l2dllWUW1fNWRqTzN0OVhNdk5rV28iLCJ0eXAiOiJhdCtqd3QifQ.eyJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3Mjk2LyIsImV4cCI6MTc5ODUwNTQzNCwiaWF0IjoxNzk4NTAxODM0LCJhdWQiOiJlY29tbWVyY2UtY2F0YWxvZy1hcGkiLCJzY29wZSI6Im9wZW5pZCBwcm9maWxlIGVtYWlsIHJvbGVzIiwianRpIjoiNjkxZTA5M2QtMzlhMy00MjAzLWE4N2MtMTY0M2U2MGFlZWQ3Iiwic3ViIjoiMDFhMjgzM2EtMjcxYy03YWRkLWIyN2YtZGI5MTRhZmJjNjk3Iiwicm9sZSI6IkN1c3RvbWVyIiwib2lfcHJzdCI6ImVjb21tZXJjZS13ZWIiLCJvaV9hdV9pZCI6ImE4ZjhlZWQ0LWYxNTUtNGQwYi1iZmMwLWExM2VmMGNhMzg4YyIsImNsaWVudF9pZCI6ImVjb21tZXJjZS13ZWIiLCJvaV90a25faWQiOiI3ZWE4ODM1Ni0xZjJiLTRhYjUtYTU1My0wOTc4YWFiZDdjYjYifQ.FzreaPmeATnMYq0fRV1OkJAwDpCzRdx3MS-9drjCvZSjlKtBJlKcHfNIoza_-qKrZYtGttOe4GmaqJ5eq-_5k4mtm30G7LTJltzx0eKfqVOuHhbxkOZWI0apgd_iPxlblnAd8NS5yaQA7y11tQ2EhjQg2h3NawbHridDZVBIJvwiVox9jONJpdohl1Sk7UIEuFuKmMjD-ckBbXKUx_VDN8q-NncW4bEnqkWvQv6hOszDB5Xasg8c0_K_Pdsp2FjFg9Ou0tgzsc6EZpeI_uZGrjvil3R8nnuATJF0YF-Y37guS1GjxfYsbX2nPv6OG5d80FeyMR-60wLX0HOwNgVmDW3KikWcsTy84D5BAN5HlDuQD7R3jSJChAOX4pzbG-e_p7o3oPykov6vvy4ftGlVn1zsYrCmPscW3K67xiV6pp8KWlGz1kOiRqD_0blwuXBHR-3jYkqjLVuYWc4_KXfETk5wPOsrU2qMCsNv3D6qwDz50vncxVIRiqO2hMbsvKsMTCMYxgFP2rtK-CRIBLL1lmXor1pCB6xC6ywLA9HSPnWwUUiJ2LGERlzgoIru8H67xv58-agU6DEGTJ4obTLI6vnV4HivC_iWj9Z97olANI_TrgipJXbU8oGJG7GO_7wNvSIWppqe3u8jATNNNbguB_q9iYZDsKvAt3T1A-glMZY
+### 1. Create Product
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "IPH-15-BLK-128",
+  "name": "iPhone 15",
+  "description": "Apple iPhone 15, Black, 128GB",
+  "price": 850000,
+  "currency": "NGN"
+}
+
+
+### 2. Create Samsung Galaxy S24
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "SAM-S24-GRY-256",
+  "name": "Samsung Galaxy S24",
+  "description": "Samsung Galaxy S24, Grey, 256GB",
+  "price": 950000,
+  "currency": "NGN"
+}
+
+
+
+### 3. Create MacBook Air M3
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "MAC-AIR-M3-256",
+  "name": "MacBook Air M3",
+  "description": "Apple MacBook Air M3, 13-inch, 8GB RAM, 256GB SSD",
+  "price": 1750000,
+  "currency": "NGN"
+}
+
+
+### 4. Create Sony WH-1000XM5 Headphones
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "SONY-WH1000XM5-BLK",
+  "name": "Sony WH-1000XM5",
+  "description": "Wireless noise-cancelling headphones, Black",
+  "price": 420000,
+  "currency": "NGN"
+}
+
+
+### 5. Create PlayStation 5
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "SONY-PS5-DISC",
+  "name": "PlayStation 5",
+  "description": "Sony PlayStation 5 Disc Edition Console",
+  "price": 780000,
+  "currency": "NGN"
+}
+
+
+### 6. Create Dell XPS 13
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "DELL-XPS13-512",
+  "name": "Dell XPS 13",
+  "description": "Dell XPS 13 Laptop, 16GB RAM, 512GB SSD",
+  "price": 1450000,
+  "currency": "NGN"
+}
+
+
+### 7. Create Apple Watch Series 9
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "APPLE-WATCH-S9-45",
+  "name": "Apple Watch Series 9",
+  "description": "Apple Watch Series 9 GPS, 45mm",
+  "price": 390000,
+  "currency": "NGN"
+}
+
+
+### 8. Create Logitech MX Master 3S
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "LOG-MXMASTER-3S",
+  "name": "Logitech MX Master 3S",
+  "description": "Wireless ergonomic productivity mouse",
+  "price": 125000,
+  "currency": "NGN"
+}
+
+
+### 9. Test Duplicate SKU
+# Expected: Duplicate SKU error
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "IPH-15-BLK-128",
+  "name": "Another iPhone 15",
+  "description": "Testing duplicate SKU validation",
+  "price": 800000,
+  "currency": "NGN"
+}
+
+
+### 10. Test Invalid Price
+# Expected: 400 Bad Request
+POST {{Catalog_Api_HostAddress}}/api/products
+Authorization: Bearer {{AccessToken}}
+Content-Type: application/json
+
+{
+  "sku": "TEST-INVALID-PRICE",
+  "name": "Invalid Product",
+  "description": "Testing negative price validation",
+  "price": -500,
+  "currency": "NGN"
+}

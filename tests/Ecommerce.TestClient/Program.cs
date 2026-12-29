@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Caching.Memory;
+using System.Text.Encodings.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -146,40 +147,144 @@ app.MapGet("/callback", async (
         return Results.Problem("No access token was returned.");
     }
 
-    // Create an HTTP request to our protected Test API.
-    using var apiRequest = new HttpRequestMessage(
-        HttpMethod.Get,
-        "http://localhost:5100/api/test/profile");
+    var idToken = root.TryGetProperty("id_token", out var idTokenElement)
+    ? idTokenElement.GetString()
+    : null;
 
-    // Attach the access token.
-    apiRequest.Headers.Authorization =
-        new System.Net.Http.Headers.AuthenticationHeaderValue(
-            "Bearer",
-            accessToken);
+    // Only display tokens in Development.
+    if (!app.Environment.IsDevelopment())
+    {
+        return Results.Ok(new
+        {
+            message = "Authentication successful."
+        });
+    }
 
-    // Send the request to the Test API.
-    using var apiResponse = await client.SendAsync(apiRequest);
+    context.Response.Headers.CacheControl = "no-store";
+    context.Response.Headers.Pragma = "no-cache";
 
-    // Read the API response.
-    var apiResponseBody =
-        await apiResponse.Content.ReadAsStringAsync();
+    if (!app.Environment.IsDevelopment())
+    {
+        return Results.Ok(new
+        {
+            message = "Authentication successful."
+        });
+    }
 
-    // Don't expose actual tokens in the browser.
-    bool hasAccessToken =
-        root.TryGetProperty("access_token", out _);
+    context.Response.Headers.CacheControl = "no-store";
+    context.Response.Headers.Pragma = "no-cache";
 
-    bool hasIdToken =
-        root.TryGetProperty("id_token", out _);
+    var safeAccessToken = HtmlEncoder.Default.Encode(accessToken);
+    var safeIdToken = HtmlEncoder.Default.Encode(idToken ?? "");
 
-    return Results.Ok(new
-{
-    message = "Token exchange successful!",
-    accessTokenReceived = hasAccessToken,
-    idTokenReceived = hasIdToken,
+    var html = $$"""
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ecommerce Test Client</title>
 
-    testApiStatus = (int)apiResponse.StatusCode,
-    testApiResponse = apiResponseBody
-});
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            height: 120px;
+            padding: 10px;
+            resize: vertical;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Ecommerce Test Client</h1>
+
+    <h3 class="success">Authentication Successful!</h3>
+
+    <div class="card">
+        <h2>Access Token</h2>
+
+        <textarea id="accessToken" readonly>{{safeAccessToken}}</textarea>
+
+        <button type="button" onclick="copyToken('accessToken', this)">
+            Copy Access Token
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>ID Token</h2>
+
+        <textarea id="idToken" readonly>{{safeIdToken}}</textarea>
+
+        <button type="button" onclick="copyToken('idToken', this)">
+            Copy ID Token
+        </button>
+    </div>
+
+    <script>
+        async function copyToken(elementId, button) {
+            const token = document.getElementById(elementId).value;
+
+            if (!token) {
+                button.textContent = "No token available";
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(token);
+
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent =
+                        elementId === "accessToken"
+                            ? "Copy Access Token"
+                            : "Copy ID Token";
+                }, 2000);
+            } catch {
+                button.textContent = "Copy failed";
+            }
+        }
+    </script>
+</body>
+</html>
+""";
+
+    return Results.Content(html, "text/html");
 });
 
 app.Run();
