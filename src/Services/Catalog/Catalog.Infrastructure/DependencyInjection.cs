@@ -20,7 +20,8 @@ public static class DependencyInjection
             options.UseNpgsql(connectionString);
         });       
         services.AddScoped<IProductRepository, ProductRepository>();
- 
+        services.AddScoped<IInventoryRepository, InventoryRepository>();
+        
         return services;
     }
 }

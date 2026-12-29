@@ -22,3 +22,5 @@ publish/
 # Local secrets and development settings
 **/secrets.json
 **/appsettings.Development.json
+
+launch.md
