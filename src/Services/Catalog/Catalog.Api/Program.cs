@@ -2,6 +2,7 @@ using Catalog.Application;
 using Catalog.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Catalog.Api.ExceptionHandlers;
+using Catalog.Infrastructure.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +33,10 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+// This makes API startup depend on RabbitMQ being available.
+await app.Services
+    .GetRequiredService<RabbitMqTopologyInitializer>()
+    .InitializeAsync();
 
 app.UseHttpsRedirection();
 app.UseExceptionHandler();

@@ -4,6 +4,10 @@ using Catalog.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Catalog.Infrastructure.Messaging;
+using Catalog.Infrastructure.Messaging.Consumers;
+using Catalog.Application.Interfaces.Messaging;
+using Catalog.Infrastructure.Messaging.Publishers;
 
 namespace Catalog.Infrastructure;
 
@@ -19,9 +23,19 @@ public static class DependencyInjection
         {
             options.UseNpgsql(connectionString);
         });       
+        
         services.AddScoped<IProductRepository, ProductRepository>();
         services.AddScoped<IInventoryRepository, InventoryRepository>();
-        
+        services.AddScoped<IReservationRepository, ReservationRepository>();
+        services.AddScoped<IOutboxWriter, OutboxWriter>();
+
+        services.Configure<RabbitMqOptions>(configuration.GetSection("RabbitMq"));
+
+        services.AddSingleton<RabbitMqConnection>();
+        services.AddSingleton<RabbitMqTopologyInitializer>();
+
+        services.AddHostedService<OrderPlacedConsumer>();
+        services.AddHostedService<OutboxPublisher>();
         return services;
     }
 }

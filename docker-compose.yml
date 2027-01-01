@@ -1,4 +1,20 @@
 services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: ecommerce-rabbitmq
+    restart: unless-stopped
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
   catalog-db:
     image: postgres:17
     container_name: ecommerce-catalog-db
@@ -59,3 +75,4 @@ volumes:
   identity_postgres_data:
   pgadmin_data:
   catalog_postgres_data:
+  rabbitmq_data:

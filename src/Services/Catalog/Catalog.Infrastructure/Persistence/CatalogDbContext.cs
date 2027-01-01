@@ -1,5 +1,6 @@
 using Catalog.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using Catalog.Infrastructure.Persistence.Entities;
 
 namespace Catalog.Infrastructure.Persistence;
 
@@ -19,6 +20,7 @@ public class CatalogDbContext : DbContext
 
     public DbSet<ReservationLine> ReservationLines => Set<ReservationLine>();
 
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
